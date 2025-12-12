@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horizon Estates | Luxury Living</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              dark: "#0f172a",
+              gold: "#d4af37", // Color premium
+              cream: "#f8f5f2",
+            },
+            backgroundImage: {
+              "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Truco para quitar el efecto "plástico" de la IA: Textura de Ruido */
+      .noise-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .hero-bg {
+        background-image: url("hero.png"); /* Tu imagen aquí */
+        background-size: cover;
+        background-position: center;
+      }
+
+      /* Animación suave para textos */
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-image: linear-gradient(to right, #1e293b, #475569);
+      }
+    </style>
+  </head>
+  <body
+    class="text-slate-800 bg-cream selection:bg-gold selection:text-white"
+    x-data="{ mobileMenuOpen: false, scrolled: false }"
+    @scroll.window="scrolled = (window.pageYOffset > 20)"
+  >
+    <nav
+      :class="scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'"
+      class="fixed w-full z-50 transition-all duration-500 ease-out border-b border-transparent"
+      :class="scrolled && 'border-gray-100'"
+    >
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <a
+          href="#"
+          class="text-2xl font-serif font-bold tracking-tighter flex items-center gap-2"
+          :class="scrolled ? 'text-dark' : 'text-white'"
+        >
+          Horizon<span class="text-gold italic">Estates.</span>
+        </a>
+
+        <div
+          class="hidden md:flex items-center space-x-10 text-sm font-medium tracking-wide"
+          :class="scrolled ? 'text-slate-600' : 'text-gray-200'"
+        >
+          <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+          <a href="#propiedades" class="hover:text-gold transition-colors"
+            >Colección</a
+          >
+          <a href="#servicios" class="hover:text-gold transition-colors"
+            >Concierge</a
+          >
+
+          <a
+            href="#contacto"
+            class="px-6 py-2.5 rounded-none border transition-all duration-300"
+            :class="scrolled ? 'border-dark text-dark hover:bg-dark hover:text-white' : 'border-white text-white hover:bg-white hover:text-dark'"
+          >
+            Agendar Visita
+          </a>
+        </div>
+
+        <button
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="md:hidden text-2xl transition"
+          :class="scrolled ? 'text-dark' : 'text-white'"
+        >
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div
+      x-show="mobileMenuOpen"
+      x-transition.opacity
+      class="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8 text-2xl font-serif text-dark md:hidden"
+    >
+      <button
+        @click="mobileMenuOpen = false"
+        class="absolute top-6 right-6 text-3xl"
+      >
+        <i class="fa-solid fa-times"></i>
+      </button>
+      <a href="#inicio" @click="mobileMenuOpen = false">Inicio</a>
+      <a href="#propiedades" @click="mobileMenuOpen = false">Colección</a>
+      <a href="#servicios" @click="mobileMenuOpen = false">Concierge</a>
+    </div>
+
+    <section
+      id="inicio"
+      class="relative h-[110vh] flex items-center overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 hero-bg transform scale-105"
+        data-aos="zoom-out"
+        data-aos-duration="2000"
+      ></div>
+
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60"
+      ></div>
+
+      <div class="noise-overlay"></div>
+
+      <div class="container mx-auto px-6 relative z-10 mt-20">
+        <div class="max-w-4xl">
+          <div class="flex items-center gap-4 mb-6" data-aos="fade-right">
+            <div class="h-[1px] w-12 bg-gold"></div>
+            <span class="text-gold uppercase tracking-[0.3em] text-xs font-bold"
+              >Premium Real Estate</span
+            >
+          </div>
+
+          <h1
+            class="text-6xl md:text-8xl font-serif font-medium text-white leading-[1.1] mb-8"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Diseñamos tu <br />
+            <span class="italic font-light">nuevo estilo de vida.</span>
+          </h1>
+        </div>
+
+        <div
+          class="mt-12 max-w-5xl glass-panel p-2 rounded-2xl flex flex-col md:flex-row gap-2 shadow-2xl backdrop-blur-xl"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <div
+            class="flex-1 bg-white rounded-xl px-6 py-4 border border-gray-100 group focus-within:ring-2 ring-gold/20 transition"
+          >
+            <label
+              class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1"
+              >Ubicación</label
+            >
+            <input
+              type="text"
+              placeholder="¿Dónde quieres vivir?"
+              class="w-full bg-transparent outline-none text-dark font-medium placeholder-gray-300"
+            />
+          </div>
+
+          <div
+            class="w-full md:w-1/4 bg-white rounded-xl px-6 py-4 border border-gray-100 border-l-0"
+          >
+            <label
+              class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1"
+              >Tipo</label
+            >
+            <select
+              class="w-full bg-transparent outline-none text-dark font-medium -ml-1"
+            >
+              <option>Residencial</option>
+              <option>Comercial</option>
+              <option>Penthouse</option>
+            </select>
+          </div>
+
+          <button
+            class="bg-dark hover:bg-slate-800 text-white px-10 py-4 rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 group"
+          >
+            Explorar
+            <i
+              class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"
+            ></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white/50 animate-bounce"
+      >
+        <i class="fa-solid fa-chevron-down text-xl"></i>
+      </div>
+    </section>
+
+    <section class="py-24 bg-cream">
+      <div class="container mx-auto px-6">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end border-b border-gray-200 pb-12 mb-12"
+        >
+          <h2 class="text-4xl font-serif text-dark max-w-md">
+            La excelencia se mide en resultados.
+          </h2>
+          <p class="text-slate-500 max-w-sm mt-4 md:mt-0">
+            Más de una década conectando a personas extraordinarias con espacios
+            únicos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+          <div data-aos="fade-up">
+            <span class="text-5xl font-serif text-dark block mb-2">150+</span>
+            <span class="text-xs uppercase tracking-widest text-slate-500"
+              >Propiedades Cerradas</span
+            >
+          </div>
+          <div data-aos="fade-up" data-aos-delay="100">
+            <span class="text-5xl font-serif text-dark block mb-2">$85M</span>
+            <span class="text-xs uppercase tracking-widest text-slate-500"
+              >Volumen de Ventas</span
+            >
+          </div>
+          <div data-aos="fade-up" data-aos-delay="200">
+            <span class="text-5xl font-serif text-dark block mb-2">12</span>
+            <span class="text-xs uppercase tracking-widest text-slate-500"
+              >Años de Trayectoria</span
+            >
+          </div>
+          <div data-aos="fade-up" data-aos-delay="300">
+            <span class="text-5xl font-serif text-dark block mb-2">100%</span>
+            <span class="text-xs uppercase tracking-widest text-slate-500"
+              >Clientes Satisfechos</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="propiedades" class="py-24 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="flex justify-between items-center mb-16">
+          <div>
+            <span class="text-gold font-bold uppercase tracking-widest text-xs"
+              >Curada Exclusivamente</span
+            >
+            <h2 class="text-4xl md:text-5xl font-serif text-dark mt-3">
+              Colección Reciente
+            </h2>
+          </div>
+          <a
+            href="#"
+            class="hidden md:flex items-center gap-2 text-dark font-medium hover:text-gold transition"
+          >
+            Ver todo el inventario <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer"
+            data-aos="fade-up"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Villa Moderna Minimalista"
+              class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale-[10%] group-hover:grayscale-0"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8"
+            >
+              <span class="text-gold text-xs font-bold uppercase mb-2"
+                >Maracay, El Bosque</span
+              >
+              <h3 class="text-white font-serif text-2xl">
+                Villa Moderna Minimalista
+              </h3>
+              <p class="text-white/80 mt-2">$450,000</p>
+            </div>
+            <div
+              class="absolute top-4 right-4 bg-white/90 backdrop-blur text-dark px-3 py-1 text-xs font-bold uppercase"
+            >
+              En Venta
+            </div>
+          </div>
+          <div
+            class="group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer md:mt-12"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale-[10%] group-hover:grayscale-0"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8"
+            >
+              <span class="text-gold text-xs font-bold uppercase mb-2"
+                >Caracas, Altamira</span
+              >
+              <h3 class="text-white font-serif text-2xl">Penthouse Horizon</h3>
+              <p class="text-white/80 mt-2">$1,200,000</p>
+            </div>
+          </div>
+
+          <div
+            class="group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale-[10%] group-hover:grayscale-0"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8"
+            >
+              <span class="text-gold text-xs font-bold uppercase mb-2"
+                >Lechería</span
+              >
+              <h3 class="text-white font-serif text-2xl">
+                Residencia Golden View
+              </h3>
+              <p class="text-white/80 mt-2">$890,000</p>
+            </div>
+            <div
+              class="absolute top-4 right-4 bg-dark/90 backdrop-blur text-white px-3 py-1 text-xs font-bold uppercase"
+            >
+              Exclusivo
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="servicios"
+      class="py-24 bg-dark text-white relative overflow-hidden"
+    >
+      <div
+        class="absolute top-0 right-0 w-1/3 h-full bg-slate-800/20 skew-x-12"
+      ></div>
+
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="flex flex-col md:flex-row gap-16">
+          <div class="w-full md:w-1/3 space-y-8" data-aos="fade-right">
+            <span class="text-gold font-bold uppercase tracking-widest text-xs"
+              >Horizon Services</span
+            >
+            <h2 class="text-4xl md:text-5xl font-serif leading-tight">
+              Más que una agencia,
+              <span class="text-slate-500 italic">somos tus aliados.</span>
+            </h2>
+            <p class="text-gray-400 font-light text-lg">
+              Ofrecemos un enfoque holístico para la gestión inmobiliaria. Desde
+              la arquitectura legal hasta el diseño de interiores.
+            </p>
+            <ul class="space-y-4 pt-4">
+              <li class="flex items-center gap-4 text-gray-300">
+                <span
+                  class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold text-sm"
+                  >01</span
+                >
+                Legalidad Blindada
+              </li>
+              <li class="flex items-center gap-4 text-gray-300">
+                <span
+                  class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold text-sm"
+                  >02</span
+                >
+                Valuación de Mercado
+              </li>
+              <li class="flex items-center gap-4 text-gray-300">
+                <span
+                  class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold text-sm"
+                  >03</span
+                >
+                Marketing Internacional
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="w-full md:w-2/3 grid grid-cols-2 gap-4 md:gap-6 h-full"
+            data-aos="fade-left"
+          >
+            <div class="space-y-4 md:space-y-6 mt-12">
+              <div
+                class="bg-slate-800 p-8 rounded-2xl hover:bg-slate-700 transition duration-300 cursor-pointer border border-white/5"
+              >
+                <i
+                  class="fa-solid fa-hand-holding-dollar text-3xl text-gold mb-4"
+                ></i>
+                <h3 class="text-xl font-serif mb-2">Inversión</h3>
+                <p class="text-sm text-gray-400">
+                  Maximizamos tu ROI con análisis de data en tiempo real.
+                </p>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                class="rounded-2xl w-full h-48 object-cover grayscale hover:grayscale-0 transition duration-500"
+              />
+            </div>
+            <div class="space-y-4 md:space-y-6">
+              <img
+                src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                class="rounded-2xl w-full h-64 object-cover grayscale hover:grayscale-0 transition duration-500"
+              />
+              <div
+                class="bg-slate-800 p-8 rounded-2xl hover:bg-slate-700 transition duration-300 cursor-pointer border border-white/5"
+              >
+                <i class="fa-solid fa-key text-3xl text-gold mb-4"></i>
+                <h3 class="text-xl font-serif mb-2">Turn-key</h3>
+                <p class="text-sm text-gray-400">
+                  Propiedades listas para habitar con gestión completa.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white pt-20 pb-10 border-t border-gray-100">
+      <div class="container mx-auto px-6">
+        <div
+          class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16"
+        >
+          <div class="max-w-xs">
+            <a
+              href="#"
+              class="text-3xl font-serif font-bold tracking-tighter flex items-center gap-2 text-dark mb-6"
+            >
+              Horizon<span class="text-gold italic">.</span>
+            </a>
+            <p class="text-slate-500 text-sm leading-relaxed">
+              Elevando el estándar de la vida inmobiliaria en Venezuela. Tu
+              visión, nuestro compromiso.
+            </p>
+          </div>
+
+          <div class="flex gap-16">
+            <div>
+              <h4 class="font-bold text-dark mb-4">Empresa</h4>
+              <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="#" class="hover:text-gold">Sobre Nosotros</a></li>
+                <li><a href="#" class="hover:text-gold">Carreras</a></li>
+                <li><a href="#" class="hover:text-gold">Prensa</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-dark mb-4">Legal</h4>
+              <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="#" class="hover:text-gold">Términos</a></li>
+                <li><a href="#" class="hover:text-gold">Privacidad</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-dark mb-4">Síguenos</h4>
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-dark hover:bg-dark hover:text-white transition"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-dark hover:bg-dark hover:text-white transition"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400"
+        >
+          <p>&copy; 2024 Horizon Estates. Hecho con pasión.</p>
+          <div class="flex gap-4 mt-4 md:mt-0">
+            <span>Maracay, VE</span>
+            <span>•</span>
+            <span>Caracas, VE</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        offset: 50,
+        duration: 800,
+        easing: "ease-out-cubic",
+      });
+    </script>
+  </body>
+</html>
