@@ -15,8 +15,7 @@
     />
     <meta name="author" content="Horizon Estates" />
     <meta name="robots" content="index, follow" />
-
-    <link rel="canonical" href="https://alexissmldev.github.io/landig_page_imnmobiliario/" />
+    <meta name="theme-color" content="#0f172a" />
 
     <meta property="og:type" content="website" />
     <meta
@@ -27,10 +26,10 @@
       property="og:description"
       content="Descubre la colección más exclusiva de propiedades en Venezuela."
     />
-    <meta property="og:image" content="https://alexissmldev.github.io/landig_page_imnmobiliario/hero.png" />
-    <meta property="og:url" content="https://alexissmldev.github.io/landig_page_imnmobiliario/" />
+    <meta property="og:image" content="https://tudominio.com/share-image.jpg" />
+    <meta property="og:url" content="https://tudominio.com/" />
 
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href="https://tudominio.com/" />
 
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -61,7 +60,7 @@
             },
             colors: {
               dark: "#0f172a",
-              gold: "#d4af37",
+              gold: "#d4af37", // Color premium
               cream: "#f8f5f2",
             },
             backgroundImage: {
@@ -73,6 +72,7 @@
     </script>
 
     <style>
+      /* Textura de Ruido */
       .noise-overlay {
         position: absolute;
         top: 0;
@@ -92,10 +92,16 @@
       }
 
       .hero-bg {
-        /* Asegúrate de usar imágenes optimizadas (WebP) */
-        background-image: url("hero.png");
+        background-image: url("hero.png"); /* Asegúrate de tener esta imagen o cambiar la URL */
         background-size: cover;
         background-position: center;
+      }
+
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-image: linear-gradient(to right, #1e293b, #475569);
       }
     </style>
 
@@ -104,8 +110,10 @@
         "@context": "https://schema.org",
         "@type": "RealEstateAgent",
         "name": "Horizon Estates",
-        "image": "https://alexissmldev.github.io/landig_page_imnmobiliario/logo.png",
+        "image": "https://tudominio.com/logo.png",
         "description": "Inmobiliaria de lujo en Venezuela especializada en propiedades premium.",
+        "url": "https://tudominio.com",
+        "telephone": "+584120000000",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Maracay",
@@ -116,6 +124,7 @@
       }
     </script>
   </head>
+
   <body
     class="text-slate-800 bg-cream selection:bg-gold selection:text-white"
     x-data="{ mobileMenuOpen: false, scrolled: false }"
@@ -133,7 +142,7 @@
             href="#"
             class="text-2xl font-serif font-bold tracking-tighter flex items-center gap-2"
             :class="scrolled ? 'text-dark' : 'text-white'"
-            aria-label="Horizon Estates Inicio"
+            aria-label="Ir a inicio Horizon Estates"
           >
             Horizon<span class="text-gold italic">Estates.</span>
           </a>
@@ -165,7 +174,7 @@
             @click="mobileMenuOpen = !mobileMenuOpen"
             class="md:hidden text-2xl transition"
             :class="scrolled ? 'text-dark' : 'text-white'"
-            aria-label="Abrir menú"
+            aria-label="Abrir menú de navegación"
           >
             <i class="fa-solid fa-bars-staggered"></i>
           </button>
@@ -211,11 +220,10 @@
           <div class="max-w-4xl">
             <div class="flex items-center gap-4 mb-6" data-aos="fade-right">
               <div class="h-[1px] w-12 bg-gold"></div>
-              <h2
+              <span
                 class="text-gold uppercase tracking-[0.3em] text-xs font-bold"
+                >Premium Real Estate Venezuela</span
               >
-                Inmobiliaria Premium en Venezuela
-              </h2>
             </div>
 
             <h1
@@ -229,7 +237,7 @@
           </div>
 
           <form
-            action="/buscar"
+            action="/search"
             method="GET"
             class="mt-12 max-w-5xl glass-panel p-2 rounded-2xl flex flex-col md:flex-row gap-2 shadow-2xl backdrop-blur-xl"
             data-aos="fade-up"
@@ -239,15 +247,15 @@
               class="flex-1 bg-white rounded-xl px-6 py-4 border border-gray-100 group focus-within:ring-2 ring-gold/20 transition"
             >
               <label
-                for="search-location"
+                for="location"
                 class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1"
                 >Ubicación</label
               >
               <input
-                id="search-location"
+                id="location"
                 name="location"
                 type="text"
-                placeholder="Ej: Maracay, Caracas, Lechería..."
+                placeholder="¿Dónde quieres vivir?"
                 class="w-full bg-transparent outline-none text-dark font-medium placeholder-gray-300"
               />
             </div>
@@ -256,12 +264,12 @@
               class="w-full md:w-1/4 bg-white rounded-xl px-6 py-4 border border-gray-100 border-l-0"
             >
               <label
-                for="property-type"
+                for="type"
                 class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1"
                 >Tipo</label
               >
               <select
-                id="property-type"
+                id="type"
                 name="type"
                 class="w-full bg-transparent outline-none text-dark font-medium -ml-1"
               >
@@ -282,6 +290,12 @@
             </button>
           </form>
         </div>
+
+        <div
+          class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white/50 animate-bounce"
+        >
+          <i class="fa-solid fa-chevron-down text-xl"></i>
+        </div>
       </section>
 
       <section class="py-24 bg-cream">
@@ -290,11 +304,11 @@
             class="flex flex-col md:flex-row justify-between items-end border-b border-gray-200 pb-12 mb-12"
           >
             <h2 class="text-4xl font-serif text-dark max-w-md">
-              La excelencia en bienes raíces se mide en resultados.
+              La excelencia se mide en resultados.
             </h2>
             <p class="text-slate-500 max-w-sm mt-4 md:mt-0">
               Más de una década conectando a personas extraordinarias con
-              espacios únicos en Aragua y Caracas.
+              espacios únicos.
             </p>
           </div>
 
@@ -306,20 +320,20 @@
               >
             </div>
             <div data-aos="fade-up" data-aos-delay="100">
-              <span class="text-5xl font-serif text-dark block mb-2">$85M</span
-              ><span class="text-xs uppercase tracking-widest text-slate-500"
+              <span class="text-5xl font-serif text-dark block mb-2">$85M</span>
+              <span class="text-xs uppercase tracking-widest text-slate-500"
                 >Volumen de Ventas</span
               >
             </div>
             <div data-aos="fade-up" data-aos-delay="200">
-              <span class="text-5xl font-serif text-dark block mb-2">12</span
-              ><span class="text-xs uppercase tracking-widest text-slate-500"
+              <span class="text-5xl font-serif text-dark block mb-2">12</span>
+              <span class="text-xs uppercase tracking-widest text-slate-500"
                 >Años de Trayectoria</span
               >
             </div>
             <div data-aos="fade-up" data-aos-delay="300">
-              <span class="text-5xl font-serif text-dark block mb-2">100%</span
-              ><span class="text-xs uppercase tracking-widest text-slate-500"
+              <span class="text-5xl font-serif text-dark block mb-2">100%</span>
+              <span class="text-xs uppercase tracking-widest text-slate-500"
                 >Clientes Satisfechos</span
               >
             </div>
@@ -336,19 +350,26 @@
                 >Curada Exclusivamente</span
               >
               <h2 class="text-4xl md:text-5xl font-serif text-dark mt-3">
-                Colección Reciente de Propiedades
+                Colección Reciente
               </h2>
             </div>
+            <a
+              href="#"
+              class="hidden md:flex items-center gap-2 text-dark font-medium hover:text-gold transition"
+            >
+              Ver todo el inventario
+              <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
           </div>
 
           <div class="grid md:grid-cols-3 gap-6">
-            <div
+            <article
               class="group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer"
               data-aos="fade-up"
             >
               <img
                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Villa moderna minimalista en venta en El Bosque, Maracay con acabados de lujo"
+                alt="Villa Moderna Minimalista en venta en Maracay, El Bosque"
                 loading="lazy"
                 width="800"
                 height="1000"
@@ -366,17 +387,24 @@
                 </h3>
                 <p class="text-white/80 mt-2">$450,000</p>
               </div>
-            </div>
+              <div
+                class="absolute top-4 right-4 bg-white/90 backdrop-blur text-dark px-3 py-1 text-xs font-bold uppercase"
+              >
+                En Venta
+              </div>
+            </article>
 
-            <div
+            <article
               class="group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer md:mt-12"
               data-aos="fade-up"
               data-aos-delay="100"
             >
               <img
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Penthouse de lujo en venta en Altamira, Caracas con vista panorámica"
+                alt="Penthouse de lujo Horizon en Altamira, Caracas"
                 loading="lazy"
+                width="800"
+                height="1000"
                 class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale-[10%] group-hover:grayscale-0"
               />
               <div
@@ -390,17 +418,19 @@
                 </h3>
                 <p class="text-white/80 mt-2">$1,200,000</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer"
               data-aos="fade-up"
               data-aos-delay="200"
             >
               <img
                 src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Casa exclusiva en venta en Lechería, Venezuela cerca del mar"
+                alt="Residencia exclusiva Golden View en Lechería"
                 loading="lazy"
+                width="800"
+                height="1000"
                 class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale-[10%] group-hover:grayscale-0"
               />
               <div
@@ -414,7 +444,12 @@
                 </h3>
                 <p class="text-white/80 mt-2">$890,000</p>
               </div>
-            </div>
+              <div
+                class="absolute top-4 right-4 bg-dark/90 backdrop-blur text-white px-3 py-1 text-xs font-bold uppercase"
+              >
+                Exclusivo
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -423,19 +458,160 @@
         id="servicios"
         class="py-24 bg-dark text-white relative overflow-hidden"
       >
-        <div class="container mx-auto px-6 relative z-10"></div>
+        <div
+          class="absolute top-0 right-0 w-1/3 h-full bg-slate-800/20 skew-x-12"
+        ></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+          <div class="flex flex-col md:flex-row gap-16">
+            <div class="w-full md:w-1/3 space-y-8" data-aos="fade-right">
+              <span
+                class="text-gold font-bold uppercase tracking-widest text-xs"
+                >Horizon Services</span
+              >
+              <h2 class="text-4xl md:text-5xl font-serif leading-tight">
+                Más que una agencia,
+                <span class="text-slate-500 italic">somos tus aliados.</span>
+              </h2>
+              <p class="text-gray-400 font-light text-lg">
+                Ofrecemos un enfoque holístico para la gestión inmobiliaria.
+                Desde la arquitectura legal hasta el diseño de interiores.
+              </p>
+              <ul class="space-y-4 pt-4">
+                <li class="flex items-center gap-4 text-gray-300">
+                  <span
+                    class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold text-sm"
+                    >01</span
+                  >
+                  Legalidad Blindada
+                </li>
+                <li class="flex items-center gap-4 text-gray-300">
+                  <span
+                    class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold text-sm"
+                    >02</span
+                  >
+                  Valuación de Mercado
+                </li>
+                <li class="flex items-center gap-4 text-gray-300">
+                  <span
+                    class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold text-sm"
+                    >03</span
+                  >
+                  Marketing Internacional
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="w-full md:w-2/3 grid grid-cols-2 gap-4 md:gap-6 h-full"
+              data-aos="fade-left"
+            >
+              <div class="space-y-4 md:space-y-6 mt-12">
+                <div
+                  class="bg-slate-800 p-8 rounded-2xl hover:bg-slate-700 transition duration-300 cursor-pointer border border-white/5"
+                >
+                  <i
+                    class="fa-solid fa-hand-holding-dollar text-3xl text-gold mb-4"
+                  ></i>
+                  <h3 class="text-xl font-serif mb-2">Inversión</h3>
+                  <p class="text-sm text-gray-400">
+                    Maximizamos tu ROI con análisis de data en tiempo real.
+                  </p>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                  alt="Análisis de inversión inmobiliaria"
+                  loading="lazy"
+                  class="rounded-2xl w-full h-48 object-cover grayscale hover:grayscale-0 transition duration-500"
+                />
+              </div>
+              <div class="space-y-4 md:space-y-6">
+                <img
+                  src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                  alt="Propiedades llave en mano en Venezuela"
+                  loading="lazy"
+                  class="rounded-2xl w-full h-64 object-cover grayscale hover:grayscale-0 transition duration-500"
+                />
+                <div
+                  class="bg-slate-800 p-8 rounded-2xl hover:bg-slate-700 transition duration-300 cursor-pointer border border-white/5"
+                >
+                  <i class="fa-solid fa-key text-3xl text-gold mb-4"></i>
+                  <h3 class="text-xl font-serif mb-2">Turn-key</h3>
+                  <p class="text-sm text-gray-400">
+                    Propiedades listas para habitar con gestión completa.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="bg-white pt-20 pb-10 border-t border-gray-100">
+    <footer id="contacto" class="bg-white pt-20 pb-10 border-t border-gray-100">
       <div class="container mx-auto px-6">
         <div
           class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16"
         >
-          <p class="text-slate-500 text-sm leading-relaxed">
-            Elevando el estándar de la vida inmobiliaria en Venezuela (Maracay,
-            Caracas, Valencia). Tu visión, nuestro compromiso.
-          </p>
+          <div class="max-w-xs">
+            <a
+              href="#"
+              class="text-3xl font-serif font-bold tracking-tighter flex items-center gap-2 text-dark mb-6"
+            >
+              Horizon<span class="text-gold italic">.</span>
+            </a>
+            <p class="text-slate-500 text-sm leading-relaxed">
+              Elevando el estándar de la vida inmobiliaria en Venezuela. Tu
+              visión, nuestro compromiso.
+            </p>
+          </div>
+
+          <div class="flex gap-16">
+            <div>
+              <h4 class="font-bold text-dark mb-4">Empresa</h4>
+              <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="#" class="hover:text-gold">Sobre Nosotros</a></li>
+                <li><a href="#" class="hover:text-gold">Carreras</a></li>
+                <li><a href="#" class="hover:text-gold">Prensa</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-dark mb-4">Legal</h4>
+              <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="#" class="hover:text-gold">Términos</a></li>
+                <li><a href="#" class="hover:text-gold">Privacidad</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-dark mb-4">Síguenos</h4>
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-dark hover:bg-dark hover:text-white transition"
+                aria-label="Instagram de Horizon Estates"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-dark hover:bg-dark hover:text-white transition"
+                aria-label="LinkedIn de Horizon Estates"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400"
+        >
+          <p>&copy; 2024 Horizon Estates. Hecho con pasión.</p>
+          <div class="flex gap-4 mt-4 md:mt-0">
+            <span>Maracay, VE</span>
+            <span>•</span>
+            <span>Caracas, VE</span>
+          </div>
         </div>
       </div>
     </footer>
